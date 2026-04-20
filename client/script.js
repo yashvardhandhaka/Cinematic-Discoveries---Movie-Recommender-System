@@ -6,6 +6,8 @@ let isLoading = true;
 let currentMovies = [];
 let trendingMovies = [];
 
+
+
 // Load and Display Movies
 async function loadTrendingMovies() {
     try {
