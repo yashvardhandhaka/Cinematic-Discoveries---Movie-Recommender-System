@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Discoveries | My Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Covered+By+Your+Grace&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="diary">
+  <div class="board-doodles" aria-hidden="true">
+    <span class="doodle doodle-one"></span>
+    <span class="doodle doodle-two"></span>
+    <span class="doodle doodle-three"></span>
+  </div>
+  <div class="page-shell">
+    <header class="topbar note note-cream">
+      <div class="brand-block">
+        <p class="eyebrow">Cinematic Discoveries</p>
+        <h1>Your diary page for watched films, saves, and favorites.</h1>
+        <p class="brand-scribble">a shelf with receipts</p>
+      </div>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="discover">Discover</a>
+        <a href="/search.html" data-nav="search">Search</a>
+        <a href="/recommendations.html" data-nav="recommendations">For You</a>
+        <a href="/diary.html" data-nav="diary">My Diary</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+      </nav>
+    </header>
+
+    <div class="status-ribbon">
+      <div class="network-pill note note-blue" id="network-pill">Ready</div>
+      <div class="status-ribbon-actions">
+        <button class="button button-secondary ribbon-button" id="reset-profile">Reset Profile</button>
+      </div>
+    </div>
+
+    <section class="stats-strip">
+      <div class="stat-card note note-pink"><span class="stat-label">Watched</span><strong id="stat-watched">0</strong></div>
+      <div class="stat-card note note-blue"><span class="stat-label">Watchlist</span><strong id="stat-watchlist">0</strong></div>
+      <div class="stat-card note note-cream"><span class="stat-label">Favorites</span><strong id="stat-favorites">0</strong></div>
+      <div class="stat-card note note-yellow"><span class="stat-label">Rated</span><strong id="stat-rated">0</strong></div>
+    </section>
+
+    <main class="content">
+      <section class="panel note note-yellow">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">My Diary</p>
+            <h3>Your recent movie activity</h3>
+          </div>
+        </div>
+        <div class="diary-layout">
+          <div>
+            <h4>Recent Activity</h4>
+            <div id="activity-log" class="activity-list"></div>
+          </div>
+          <div>
+            <h4>Watchlist</h4>
+            <div id="watchlist-grid" class="mini-grid"></div>
+          </div>
+          <div>
+            <h4>Favorites</h4>
+            <div id="favorites-grid" class="mini-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer note note-cream">
+      <div class="api-credit">
+        <img src="/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="API service credit" class="api-credit-logo">
+        <div>
+          <p class="eyebrow">Catalog Credit</p>
+          <p class="api-credit-text">Movie data powered by TMDB for live discovery, search, posters, and metadata.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <dialog id="movie-dialog" class="movie-dialog">
+    <div class="dialog-shell">
+      <button id="close-dialog" class="dialog-close" aria-label="Close">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <template id="movie-card-template">
+    <article class="movie-card">
+      <button class="poster-button" type="button">
+        <img class="poster-image" alt="">
+        <span class="movie-card-overlay">
+          <span class="movie-year-tag"></span>
+          <span class="movie-score-tag"></span>
+        </span>
+      </button>
+      <div class="movie-card-body">
+        <div class="movie-copy">
+          <h4 class="movie-title"></h4>
+          <p class="movie-meta"></p>
+          <p class="movie-reason"></p>
+        </div>
+        <div class="movie-card-actions">
+          <button class="chip action-watch" type="button">Watched</button>
+          <button class="chip action-watchlist" type="button">Watchlist</button>
+          <button class="chip action-favorite action-favorite-icon" type="button" aria-label="Favorite" title="Favorite">♡</button>
+        </div>
+        <div class="rating-row"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
